@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hyderabad Karnataka Bakery | Manvi</title>
+    
+    <!-- Design Framework -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&family=EB+Garamond:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#fff8f5",
+                        "primary": "#52634f",
+                        "primary-container": "#b9ccb4",
+                        "surface-container": "#f5ece7",
+                        "outline-variant": "#c4c8bf"
+                    },
+                    fontFamily: {
+                        display: ["EB Garamond", "serif"],
+                        body: ["Work Sans", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+        .baked-shadow { box-shadow: 0 4px 20px -2px rgba(82, 99, 79, 0.08); }
+        button, a { touch-action: manipulation; }
+        input { font-size: 16px !important; }
+        .notepaper-divider { border-bottom: 1px solid #c4c8bf; width: 40px; }
+    </style>
+</head>
+<body class="bg-surface font-body text-[#1e1b18]" x-data="bakeryApp" x-cloak>
+
+    <!-- TOP NAVIGATION -->
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant/30 h-20 flex items-center px-4 md:px-16">
+        <nav class="flex justify-between items-center w-full max-w-7xl mx-auto">
+            <div class="flex items-center gap-2 cursor-pointer" @click="page = 'home'; window.scrollTo(0,0)">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU9S620UjgNqBV_XGKtzkZyakIYLwowldhFaFlJ5XHaqbm1Dvzh4zCxBDiwe28ntf5iB67SszCdZ7ojUQZO_IFrrlwXoCLToRL-atG9fYh2pWGnQYJgThAcrqXNWx3koLIogBXaLzjzu7v2aNQZ_tCDNt6pym1tpPEIXMCTzb20OP2l6jm4cwfbwMz96vpnR55XbcmjgCZg9Q97AcEycOJefQVmc8uja3-74fZRbCm0Ar_6NiQ_segIeb9aT97hBLJXdAof6p6yKRL" class="h-10">
+                <div class="flex flex-col leading-tight">
+                    <span class="font-display font-bold text-lg text-primary">Hyderabad Karnataka Bakery</span>
+                    <span class="text-[9px] uppercase tracking-widest font-bold opacity-50 text-primary">Manvi</span>
+                </div>
+            </div>
+            <button @click="page = 'checkout'; window.scrollTo(0,0)" class="relative p-2 text-primary hover:scale-110 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                <span x-show="getCartCount() > 0" x-text="getCartCount()" class="absolute top-0 right-0 bg-red-600 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold"></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- PAGE: HOME -->
+    <main x-show="page === 'home'">
+        <section class="relative h-[65vh] flex items-center justify-center text-center text-white">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuADFHN01a1fiMUNwkcHeQfF4YmDwEyl_Uo_GcPD6d2aivMmijTmh40r45vd-QLpLBIMpZ6LHjObUq5WbjAS_0P_KR9yroweuHc0jULL4_eJsf-eP4sjfuMk_TF5ea3sifMxuYEa5g6YC3xZ3ouiQHkqy4OMRb1EvoEtmY9SG28VCcG546OQ6YJB308GDK5YLK0zCSo0YcTGZtaZv1gCLhJf0Ko7-cz8lO0u7L8EIrxKTbL9RpPkiYsw-Wb_Urdsf2-zR1ummFOl2Jd8" class="absolute inset-0 w-full h-full object-cover brightness-50 z-0">
+            <div class="relative z-10 px-4">
+                <span @dblclick="page = 'login'" class="uppercase tracking-[0.2em] text-[10px] mb-2 block font-bold cursor-default select-none">Established 1984</span>
+                <h1 class="font-display text-5xl md:text-7xl mb-6 font-bold leading-tight">40 Years of Freshness</h1>
+                <p class="mb-10 text-lg opacity-90 max-w-lg mx-auto">The original taste of wood-fired tradition. Now serving Manvi online.</p>
+                <button @click="page = 'menu'" class="bg-primary px-10 py-4 rounded-full font-bold shadow-xl hover:scale-105 transition uppercase tracking-widest text-sm">View Menu</button>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="relative">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7rFkejy93s72yNwzNQCKe63dJRta_Wdtsh7BmG7nOdKcZjLun2vII1REcKI1EYVcvLu-y_LV6UWEJQNcxQLJeRFwNRaIVnXoABWWhAJILSA9sh4feVE4lMae3dcHjsWpxZzjaNM9Ji4fdVGqcmWOTd7JS6erB0RlmkEQmWgQ7W2VuMwMrPYfWZc7lGYEXXrM72xtcaBkUL5mVKBEuA2j5IbIBQWId9dg7ff97AHePncWx3qjMIxZ9-ESUM7I9LomYcgefr8JBgpRz" class="rounded-2xl baked-shadow aspect-square object-cover">
+                <div class="absolute -bottom-8 -right-8 bg-primary-container p-8 rounded-2xl shadow-xl hidden sm:block">
+                    <p class="font-display text-4xl italic text-primary leading-none">40 Years</p>
+                    <p class="text-[10px] uppercase font-bold tracking-tighter opacity-70 mt-1">Heritage in every bite</p>
+                </div>
+            </div>
+            <div>
+                <h2 class="font-display text-4xl text-primary mb-6 font-bold">A Manvi Tradition</h2>
+                <div class="notepaper-divider mb-6"></div>
+                <p class="text-on-surface-variant text-lg leading-relaxed mb-6">Since 1984, our family has been baking for yours. We take pride in our wood-fired oven and secret recipes that have defined the taste of Manvi for four decades.</p>
+                <button @click="page = 'story'" class="text-primary font-bold border-b-2 border-primary pb-1 uppercase text-xs tracking-widest">Our Story</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- PAGE: MENU -->
+    <main x-show="page === 'menu'" class="max-w-7xl mx-auto px-4 py-12">
+        <h2 class="font-display text-4xl mb-12 text-center text-primary font-bold leading-tight underline decoration-primary/10 underline-offset-8">Fresh Today</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+            <template x-for="item in menuItems" :key="item.id">
+                <div class="bg-white rounded-[2rem] overflow-hidden border border-gray-100 flex flex-col shadow-sm group hover:shadow-md transition">
+                    <img :src="item.img" class="h-36 md:h-56 w-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="p-4 flex-grow flex flex-col justify-between text-center">
+                        <div class="mb-3">
+                            <h3 class="font-bold text-sm md:text-base leading-tight mb-1" x-text="item.name"></h3>
+                            <p class="text-primary font-black text-xl leading-none mt-2">₹<span x-text="item.price"></span></p>
+                        </div>
+                        <button @click="addToCart(item)" class="w-full bg-primary text-white py-2.5 rounded-2xl text-xs font-bold active:bg-black transition">ADD TO BASKET</button>
+                    </div>
+                </div>
+            </template>
+        </div>
+        <div class="fixed bottom-6 left-0 right-0 px-6 text-center pointer-events-none" x-show="getCartCount() > 0">
+            <button @click="page = 'checkout'; window.scrollTo(0,0)" class="pointer-events-auto bg-primary text-white px-8 py-4 rounded-full font-bold shadow-2xl animate-bounce flex items-center gap-3 mx-auto border-4 border-white">
+                VIEW BASKET (₹<span x-text="calculateGrandTotal()"></span>)
+            </button>
+        </div>
+    </main>
+
+    <!-- PAGE: STORY -->
+    <main x-show="page === 'story'" class="max-w-4xl mx-auto px-6 py-20 text-center">
+        <h1 class="font-display text-5xl text-primary font-bold mb-8">40 Years in Manvi</h1>
+        <p class="text-lg text-on-surface-variant leading-relaxed mb-8">Established in 1984, our bakery has been a family tradition for four decades. We take pride in our wood-fired oven and the consistent taste that has made us a local landmark.</p>
+        <button @click="page = 'home'" class="text-primary font-bold underline underline-offset-8 decoration-primary/20">Back to Home</button>
+    </main>
+
+    <!-- PAGE: CHECKOUT -->
+    <main x-show="page === 'checkout'" class="max-w-xl mx-auto px-6 py-12">
+        <div x-show="!orderPlaced">
+            <button @click="page = 'menu'" class="mb-6 font-bold text-primary underline text-sm">← Add more items</button>
+            <div class="bg-white p-6 rounded-3xl baked-shadow border border-gray-100 mb-8">
+                <h2 class="font-display text-3xl mb-6 text-primary font-bold">Your Order</h2>
+                <div class="space-y-4">
+                    <template x-for="item in cart" :key="item.id">
+                        <div class="flex justify-between items-center border-b border-gray-50 py-4">
+                            <div class="flex flex-col">
+                                <span class="font-bold text-sm" x-text="item.name"></span>
+                                <span class="text-[10px] opacity-40 uppercase tracking-widest font-bold">₹<span x-text="item.price"></span> / unit</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="flex items-center bg-gray-100 rounded-full px-2 py-1">
+                                    <button @click="updateQty(item.id, -1)" class="w-6 h-6 flex items-center justify-center font-bold text-primary">-</button>
+                                    <span class="w-6 text-center font-bold text-xs" x-text="item.qty"></span>
+                                    <button @click="updateQty(item.id, 1)" class="w-6 h-6 flex items-center justify-center font-bold text-primary">+</button>
+                                </div>
+                                <span class="font-bold text-sm w-12 text-right">₹<span x-text="item.price * item.qty"></span></span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- PRICE BREAKDOWN -->
+                <div class="mt-6 pt-6 border-t border-dashed border-gray-200 space-y-2 text-sm" x-show="cart.length > 0">
+                    <div class="flex justify-between">
+                        <span class="opacity-60">Items Total</span>
+                        <span class="font-bold">₹<span x-text="calculateSubtotal()"></span></span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="opacity-60">Delivery Charge</span>
+                        <span :class="getDeliveryCharge() === 0 ? 'text-green-600 font-bold' : 'text-primary font-bold'">
+                            <span x-show="getDeliveryCharge() > 0">₹</span><span x-text="getDeliveryCharge() === 0 ? 'FREE' : '50'"></span>
+                        </span>
+                    </div>
+                    <div class="flex justify-between pt-4 text-3xl font-display font-bold text-primary border-t border-gray-50 mt-4">
+                        <span>Grand Total</span>
+                        <span>₹<span x-text="calculateGrandTotal()"></span></span>
+                    </div>
+                </div>
+
+                <!-- ALERTS -->
+                <div x-show="cart.length > 0" class="mt-6 space-y-2">
+                    <div x-show="calculateSubtotal() < 300" class="p-4 bg-red-50 text-red-600 rounded-2xl text-center text-xs font-bold border border-red-100">
+                        ⚠️ Minimum order is ₹300. Add ₹<span x-text="300 - calculateSubtotal()"></span> more to proceed.
+                    </div>
+                    <div x-show="calculateSubtotal() >= 300 && calculateSubtotal() < 500" class="p-3 bg-blue-50 text-blue-700 rounded-xl text-center text-[10px] font-bold border border-blue-100 uppercase tracking-tighter">
+                        Add ₹<span x-text="500 - calculateSubtotal()"></span> more for FREE delivery!
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6" x-show="cart.length > 0">
+                <div class="p-6 bg-white rounded-3xl border border-blue-50">
+                    <p class="text-[10px] font-bold uppercase opacity-40 mb-4 text-center tracking-widest">Pay Instantly via UPI</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button @click="payApp('phonepe')" class="bg-[#5f259f] text-white py-3 rounded-xl font-bold text-xs shadow active:scale-95 transition">PhonePe</button>
+                        <button @click="payApp('paytm')" class="bg-[#00baf2] text-white py-3 rounded-xl font-bold text-xs shadow active:scale-95 transition">Paytm / Others</button>
+                    </div>
+                </div>
+
+                <input type="text" x-model="customerName" placeholder="Your Full Name" class="w-full rounded-2xl border-gray-200 p-5 focus:ring-primary shadow-sm">
+                <input type="tel" x-model="customerPhone" placeholder="10 Digit Mobile Number" class="w-full rounded-2xl border-gray-200 p-5 focus:ring-primary shadow-sm">
+
+                <button @click="submitFinalOrder()" :disabled="customerName.trim() === '' || customerPhone.trim() === '' || calculateSubtotal() < 300" class="w-full bg-primary text-white py-5 rounded-3xl font-bold text-lg shadow-xl disabled:opacity-30 transition">
+                    CONFIRM & SUBMIT ORDER
+                </button>
+            </div>
+        </div>
+
+        <div x-show="orderPlaced" class="text-center py-20 bg-white rounded-[2.5rem] shadow-baked border border-primary/10 px-8">
+            <div class="text-6xl mb-6">🍞</div>
+            <h2 class="text-3xl font-display text-primary mb-4 font-bold">Order Received!</h2>
+            <p class="opacity-60 mb-10 leading-relaxed">The owner has been notified. We will call you at <span class="font-bold text-primary" x-text="customerPhone"></span> shortly to confirm delivery in Manvi.</p>
+            <button @click="resetApp()" class="bg-primary text-white px-10 py-4 rounded-full font-bold shadow-lg">New Order</button>
+        </div>
+    </main>
+
+    <!-- ADMIN LOGIN -->
+    <main x-show="page === 'login'" class="max-w-md mx-auto px-6 py-24 text-center">
+        <div class="bg-white p-10 rounded-[3rem] shadow-baked border">
+            <h2 class="font-display text-2xl mb-8 font-bold text-primary">OWNER LOGIN</h2>
+            <input type="password" x-model="adminPasswordInput" placeholder="Password" class="w-full p-4 border rounded-2xl mb-6 text-center focus:ring-primary">
+            <button @click="checkLogin()" class="w-full bg-primary text-white py-4 rounded-2xl font-bold">UNLOCK DASHBOARD</button>
+            <button @click="page = 'home'" class="mt-6 text-xs underline opacity-50 font-bold uppercase tracking-widest">Cancel</button>
+        </div>
+    </main>
+
+    <!-- ADMIN DASHBOARD -->
+    <main x-show="page === 'admin'" class="max-w-4xl mx-auto px-6 py-12">
+        <div class="flex justify-between items-center mb-8 border-b pb-4">
+            <h1 class="font-display text-3xl font-bold text-primary leading-tight font-black">Order Logs</h1>
+            <button @click="page = 'home'" class="text-xs font-bold opacity-40 uppercase underline tracking-widest">Logout</button>
+        </div>
+        <div class="space-y-4">
+            <template x-for="order in orderHistory" :key="order.id">
+                <div class="bg-white p-5 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-center">
+                    <div class="text-center md:text-left">
+                        <p class="font-black text-primary text-xl">Order #<span x-text="order.id"></span></p>
+                        <p class="font-bold text-lg" x-text="order.name"></p>
+                        <p class="text-sm font-bold text-blue-600" x-text="order.phone"></p>
+                      
